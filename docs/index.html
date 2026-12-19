@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phone-toolkit · 安卓手机体检小工具</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --line:#232a33; --text:#d8dee9;
+    --dim:#8b949e; --accent:#58a6ff; --red:#f85149; --yellow:#d29922;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:64px 24px 96px}
+  header{margin-bottom:48px}
+  h1{font-size:34px; margin:0 0 10px; letter-spacing:-.5px}
+  .sub{color:var(--dim); font-size:15px; margin:0}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+  .badge{
+    font-size:12px; padding:3px 10px; border-radius:20px;
+    border:1px solid var(--line); color:var(--dim); background:var(--panel);
+  }
+  h2{font-size:18px; margin:44px 0 14px; font-weight:600}
+  .grid{display:grid; gap:14px}
+  .card{
+    border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+    background:var(--panel);
+  }
+  .card h3{margin:0 0 6px; font-size:15px; font-weight:600}
+  .card h3 code{
+    font-size:14px; color:var(--accent); background:transparent; padding:0;
+  }
+  .card p{margin:0; color:var(--dim); font-size:14px}
+  pre{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; overflow-x:auto; font-size:13px; line-height:1.6;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em}
+  p code{background:var(--panel); padding:1px 6px; border-radius:5px; border:1px solid var(--line)}
+  .warn{
+    border-left:3px solid var(--yellow); background:#1d1a10;
+    padding:12px 16px; border-radius:0 8px 8px 0; color:#c9b06a; font-size:14px;
+  }
+  .btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:36px}
+  a.btn{
+    display:inline-block; padding:9px 18px; border-radius:8px; font-size:14px;
+    text-decoration:none; border:1px solid var(--line); color:var(--text);
+    background:var(--panel); transition:.15s;
+  }
+  a.btn:hover{border-color:var(--accent); color:var(--accent)}
+  a.btn.primary{background:var(--accent); color:#0e1117; border-color:var(--accent)}
+  a.btn.primary:hover{filter:brightness(1.1); color:#0e1117}
+  footer{margin-top:72px; padding-top:20px; border-top:1px solid var(--line); color:var(--dim); font-size:13px}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--dim); font-weight:500; font-size:13px}
+  td code{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>phone-toolkit</h1>
+    <p class="sub">给安卓手机做体检、清理和排雷的小工具。全部走 <code>adb</code>，手机上一个 App 都不用装。</p>
+    <div class="badges">
+      <span class="badge">Windows PowerShell</span>
+      <span class="badge">adb</span>
+      <span class="badge">MIT</span>
+      <span class="badge">v1.0.0</span>
+    </div>
+  </header>
+
+  <h2>四个工具</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><code>find_phone.py</code> —— 找手机</h3>
+      <p>扫局域网，把开着无线调试、或者 5555 端口开着 adb 的设备捞出来，顺手给你连接命令。USB 不识别的时候用它。</p>
+    </div>
+    <div class="card">
+      <h3><code>app-scan.ps1</code> —— App 清单快扫</h3>
+      <p>0.4 秒出全部包名，中文名查本地缓存。Android 15 之后系统不再给应用名，所以缓存过一次就永远快。</p>
+    </div>
+    <div class="card">
+      <h3><code>hog-hunter.ps1</code> —— 息屏耗电猎手</h3>
+      <p>扒 <code>dumpsys batterystats</code> 的息屏段，排出发烧大户，并标出它「杀不掉」的证据：常驻、白名单、前台服务、唤醒锁。</p>
+    </div>
+    <div class="card">
+      <h3><code>pengpai-debloat.ps1</code> —— 预装清理</h3>
+      <p>小米 / 澎湃系统预装的按名单卸载，有 root 走 <code>uninstall --user 0</code>，没 root 只做检测。</p>
+    </div>
+  </div>
+
+  <h2>怎么跑</h2>
+  <pre># 1. 装好 adb（platform-tools 加进 PATH）
+adb devices
+
+# 2. 下载 release 包，解压
+#    双击对应 .cmd，或者在 PowerShell 里：
+.\app-scan.ps1
+.\hog-hunter.ps1 -Sample 60
+python find_phone.py --connect</pre>
+
+  <p>每个脚本都配了 <code>.cmd</code> 双击壳，跑完会停住等你按键，不会一闪就没。</p>
+
+  <h2>注意</h2>
+  <div class="warn">
+    卸载系统组件有风险。名单是按小米 13 / HyperOS 4 编的，换机型先跑 <code>-ScanOnly</code> 看清单，别照着别人的名单往自己手机上套。<br><br>
+    卸载走的是 <code>--user 0</code>，不是真删，<code>adb shell cmd package install-existing --user 0 包名</code> 能弄回来。
+  </div>
+
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/beihai000503/phone-toolkit/releases/latest">下载 release</a>
+    <a class="btn" href="https://github.com/beihai000503/phone-toolkit">GitHub 仓库</a>
+    <a class="btn" href="https://github.com/beihai000503/phone-toolkit/blob/main/README.md">README</a>
+  </div>
+
+  <footer>
+    MIT License · 只读 <code>dumpsys</code>，不收集任何数据
+  </footer>
+
+</div>
+</body>
+</html>
