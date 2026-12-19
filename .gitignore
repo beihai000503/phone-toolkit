@@ -1,0 +1,6 @@
+﻿*.md
+!README.md
+App清单-*.md
+息屏耗电-*.md
+app-names.json
+__pycache__/
